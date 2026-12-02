@@ -1,0 +1,9 @@
+[build]
+  command = "hugo"
+  publish = "public"
+
+[build.environment]
+  HUGO_VERSION = "0.171.0"
+
+[context.deploy-preview]
+  command = "hugo --baseURL $DEPLOY_PRIME_URL/"

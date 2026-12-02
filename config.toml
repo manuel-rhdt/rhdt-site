@@ -1,5 +1,5 @@
 baseURL = 'https://site.manuel-rhdt.de/'
-languageCode = 'en-us'
+locale = 'en-us'
 title = 'Manuel Reinhardt'
 copyright = "© Manuel Reinhardt 2026"
 theme = 'minima'
@@ -12,6 +12,14 @@ unsafe= true
 # this, Hugo writes inline styles of its own default theme and the theme's CSS never applies.
 [markup.highlight]
 noClasses = false
+
+# TeX math in Markdown is converted to MathML at build time
+# (see layouts/_default/_markup/render-passthrough.html).
+[markup.goldmark.extensions.passthrough]
+enable = true
+[markup.goldmark.extensions.passthrough.delimiters]
+block = [['$$', '$$'], ['\[', '\]']]
+inline = [['\(', '\)'], ['$', '$']]
 
 [params.author]
 name = "Manuel Reinhardt"

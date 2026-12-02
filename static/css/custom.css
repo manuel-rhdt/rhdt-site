@@ -1,3 +1,53 @@
+/* Fonts: Bitter for text, Concrete Math for MathML (SIL OFL, see /fonts). */
+@font-face {
+  font-family: "Bitter";
+  src: url("/fonts/Bitter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bitter";
+  src: url("/fonts/Bitter-Italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Concrete Math";
+  src: url("/fonts/Concrete-Math.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --global-font-family: "Bitter", Georgia, serif;
+}
+
+html.light {
+  --bg: #fff;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--global-font-family);
+}
+
+p {
+  text-align: left;
+}
+
+/* 1.162 = x-height of Bitter (0.532) / x-height of Concrete Math (0.458) */
+math {
+  font-family: "Concrete Math", math;
+  font-size: 1.162em;
+}
+
+math[display="block"] {
+  margin: 1em 0;
+  padding: 0.2em 0;
+  overflow: auto hidden;
+}
+
 
 .flex-row {
     display: flex;
@@ -108,14 +158,4 @@
 .chroma {
   overflow-x: auto;
   max-width: 100%;
-}
-
-/* Inline code in justified text: as an inline block its spaces are not stretched to
-   justify the line (they were: "display-p3   r   g   b"). It can still wrap inside. */
-.md :not(pre) > code {
-  display: inline-block;
-  max-width: 100%;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  vertical-align: baseline;
 }
