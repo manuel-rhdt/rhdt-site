@@ -6,4 +6,4 @@ This repository contains the source code for the website at [site.manuel-rhdt.de
 
 ## Build system
 
-[Hugo](https://gohugo.io/) using a theme based on [Minima](https://github.com/mivinci/hugo-theme-minima).
+[Hugo](https://gohugo.io/) (version pinned in `netlify.toml`) using a theme based on [Minima](https://github.com/mivinci/hugo-theme-minima).

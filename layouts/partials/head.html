@@ -17,20 +17,16 @@
   <link rel="icon" href="/favicon.png" sizes="16x16" type="image/png" />
   <link rel="icon" href="/favicon@2x.png" sizes="32x32" type="image/png" />
   <link rel="icon" href="/favicon@3x.png" sizes="48x48" type="image/png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
-    rel="stylesheet">
+  <link rel="preload" href="/fonts/Bitter.woff2" as="font" type="font/woff2" crossorigin>
   {{ $hash := now.Unix }}
-  {{ $options := (dict "targetPath" (printf `minima.%d.css` $hash) "outputStyle" "compressed" "enableSourceMap" true) }}
-  {{ $style := resources.Get "sass/main.scss" | css.Sass $options }}
+  {{ $style := resources.Get "css/main.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $style.RelPermalink }}">
 
   {{ range .Site.Params.custom_css -}}
     <link rel="stylesheet" href="{{ . }}">
   {{- end }}
 
-  {{ $options = (dict "targetPath" (printf `minima.%d.js` $hash) "minify" true) }}
+  {{ $options := (dict "targetPath" (printf `minima.%d.js` $hash) "minify" true) }}
   {{ $js := resources.Get "js/main.js" | js.Build $options | resources.ExecuteAsTemplate (printf `minima.%d.js` $hash) . }}
   <script defer type="text/javascript" src="{{ $js.RelPermalink }}"></script>
 </head>
