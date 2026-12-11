@@ -61,7 +61,7 @@ custom_css = ["/css/custom.css"]
 # (formel-wasm-worker): GET <mathWorker>?tex=<TeX>&inline=1 returns the SVG.
 # Remove the line (or set it empty) to fall back to KaTeX-to-MathML via
 # transform.ToMath. A formula the worker rejects also falls back, with a warning.
-mathWorker = "https://formel-render.manuel-rhdt.workers.dev"
+mathWorker = "https://formel-concrete.manuel-rhdt.workers.dev"
 
 [[menu.main]]
 name = "Home"
