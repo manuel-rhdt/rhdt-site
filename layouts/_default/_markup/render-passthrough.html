@@ -1,1 +1,34 @@
-{{- transform.ToMath .Inner (dict "output" "mathml" "displayMode" (eq .Type "block")) -}}
+{{- /*
+  Math is rendered to SVG by the formel worker (see params.mathWorker): TeX in, an
+  SVG whose glyphs are outlines, so nothing depends on the reader's math fonts or on
+  MathML support. `inline=1` makes the SVG box-sized, coloured `currentColor` (so it
+  follows the light/dark theme) and self-aligned on the text baseline; display math
+  is the same SVG with \displaystyle and a centred wrapper.
+
+  transform.ToMath (KaTeX to MathML) stays as the fallback for a formula the worker
+  cannot render, and for a build without a worker configured. The failure is a build
+  warning, not a broken page.
+*/ -}}
+{{- $display := eq .Type "block" -}}
+{{- $tex := .Inner -}}
+{{- if $display -}}{{- $tex = printf `\displaystyle %s` $tex -}}{{- end -}}
+{{- $svg := "" -}}
+{{- with site.Params.mathWorker -}}
+  {{- $url := printf "%s?tex=%s&inline=1" . (urlquery $tex) -}}
+  {{- with try (resources.GetRemote $url) -}}
+    {{- with .Err -}}
+      {{- warnf "formel worker failed (%s), falling back to MathML: %q" . $tex -}}
+    {{- else -}}
+      {{- $svg = .Value.Content -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if $svg -}}
+  {{- if $display -}}
+    {{- printf `<div class="math-display">%s</div>` $svg | safeHTML -}}
+  {{- else -}}
+    {{- printf `<span class="math-inline">%s</span>` $svg | safeHTML -}}
+  {{- end -}}
+{{- else -}}
+  {{- transform.ToMath .Inner (dict "output" "mathml" "displayMode" $display) -}}
+{{- end -}}
