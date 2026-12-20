@@ -6,23 +6,25 @@ draft: true
 
 <!-- Working draft. Visible TODO markers identify missing content or decisions. Target: content/post/retypesetting-phd-thesis-html-css.md. -->
 
-A long time ago, around 2018, I decided to create **Umbruch**, a new typesetting engine written in Rust that takes HTML and CSS as its input and produces a beautifully typeset PDF as its output, trying to mimic the quality of LaTeX typesetting, but using a standards-based input format. Why? Mostly because I found that the fact that TeX is a full programming language creates lots of friction and I was fed up with having to debug my documents. Moreover, LaTeX is a pain to install. But most importantly because it seemed like a challenging and fun project to me.
+Back in 2018, I was sufficiently annoyed with LaTeX that I decided to write my own typesetting engine.
 
-This turns out to be quite an involved idea. Essentially, you are recreating half of a web browser. Well, except for features like user interaction, JavaScript, audio visual contents, hardware accelerated rendering, scrolling, and animations. Ok, let's be real: More like 10% of a web browser. I chose Rust as a programming language in parts because other people were writing Servo in it—a modular browser engine—which made it possible to use some components, like CSS styling and HTML parsing without having to write the from scratch.
+As one does.
 
-Nevertheless, proper print typesetting also requires having features that web browsers don't support fully, like optimal paragraph breaking, footnotes, intelligent pagination decisions, headers and footers, figure and table placement on the page, and many more things that typesetting systems like LaTeX have optimized over the last decades.
+The idea was simple enough. Take an HTML document, style it with CSS, and produce a PDF that looks just as good as something typeset with LaTeX. I called the project **Umbruch**.
 
-In the beginning of writing Umbruch, I had to restrict myself to a subset of features. Slowly, over many months of work I was able to code a surprisingly capable prototype for this typesetting project that supported the basic CSS features needed for creating a simple document. Not very pretty but at least functional. However, many features were also missing, like proper headers and footers, page numbering, multi-column layouts, and many more. 
+After a few months of work, I had a prototype that could produce fairly respectable-looking documents. Then I started my PhD, ran out of time to work on it, and spent the next few years writing everything in LaTeX.
 
-Then I started my PhD. As it happens this didn't leave me with much time to work on my side project anymore, and I just kept using LaTeX as always for writing my documents. After finishing my PhD last year, I found new motivation for finishing what I started. With the help of LLMs, I have been able to resume work on the umbruch prototype and was able to significantly improve it and make it a fully workable typesetting system.
+Including my PhD thesis.
 
-Rather than bore you with a list of supported features and AI-generated example documents, I would like to walk you through a real-world example of a complex document, my PhD thesis. I originally typeset my PhD thesis in LaTeX, but I have since converted the LaTeX into Markdown to also be able to publish it on the web. Now that Umbruch is a typesetting engine, I wanted to test whether Umbruch could recreate the full PDF of my thesis with quality as high as that of the original LaTeX output.
+Last year, after finishing my PhD, I finally picked up the project again. With the help of LLMs, I made considerably more progress than I had originally anticipated. Eventually, I started wondering whether Umbruch was good enough to typeset the very document that had kept me from working on it.
+
+My thesis is 190 pages long, contains well over a thousand equations, dozens of figures, tables, footnotes, a bibliography and hundreds of cross-references. I had already converted it to Markdown to publish it on the web.
+
+**Could I turn that Markdown back into a print-ready book, using nothing but HTML and CSS for the typesetting, and get something that looks as good as the original?**
+
+Let's find out.
 
 ## Retypesetting my PhD thesis using HTML and CSS instead of LaTeX
-
-My PhD thesis is a relatively challenging document to typeset. It contains over 1900 equations, is roughly 190 pages long, contains dozens of figures and many tables, as well as footnotes and plenty of cross-references between chapters. So this is a good test document because it exercises a wide variety of features of a typesetting system.
-
-But of course, without proper testing, these are all empty claims.
 
 The print pipeline is:
 
