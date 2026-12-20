@@ -10,17 +10,19 @@ Back in 2018, I was sufficiently annoyed with LaTeX that I decided to write my o
 
 As one does.
 
-The idea was simple enough. Take an HTML document, style it with CSS, and produce a PDF that looks just as good as something typeset with LaTeX. I called the project **Umbruch**.
+The idea being simple enough. Instead of having a Turing-complete language like TeX, take HTML+CSS as the input, and produce a PDF that looks just as good as something typeset with LaTeX. For writing ergonomics, I envisioned using a Markdown preprocessor to simplify HTML editing.
 
-After a few months of work, I had a prototype that could produce fairly respectable-looking documents. Then I started my PhD, ran out of time to work on it, and spent the next few years writing everything in LaTeX.
+After a few months of work, I had a prototype that could produce fairly respectable-looking documents. It was written in Rust, built on top of a few Servo modules, which handled the nitty-gritty of HTML parsing and the CSS cascade.
+
+Then I started my PhD, ran out of time to work on a typesetting engine, and spent the next few years again writing all my documents in LaTeX.
 
 Including my PhD thesis.
 
-Last year, after finishing my PhD, I finally picked up the project again. With the help of LLMs, I made considerably more progress than I had originally anticipated. Eventually, I started wondering whether Umbruch was good enough to typeset the very document that had kept me from working on it.
+This year, after having finished my PhD, I finally picked up this project again. With the help of LLMs, I made considerably more progress than I had originally anticipated and it grew into a quite respectable typesetting program. I named it "Umbruch". Eventually, I started wondering whether Umbruch was good enough to typeset the very document that had kept me from working on it.
 
-My thesis is 190 pages long, contains well over a thousand equations, dozens of figures, tables, footnotes, a bibliography and hundreds of cross-references. I had already converted it to Markdown to publish it on the web.
+My thesis is 190 pages long, contains well over a thousand equations, dozens of figures, tables, footnotes, a bibliography and hundreds of cross-references. A sort of final boss for a typesetting engine.
 
-**Could I turn that Markdown back into a print-ready book, using nothing but HTML and CSS for the typesetting, and get something that looks as good as the original?**
+**Could I convert my LaTeX thesis to Markdown and then convert that back into a print-ready book, using nothing but HTML and CSS for the typesetting, and get something that looks as good as the original?**
 
 Let's find out.
 
